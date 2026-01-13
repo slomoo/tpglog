@@ -1,0 +1,51 @@
+{
+    "name": "tpglog/tp-exception-log",
+    "description": "ThinkPHP框架异常日志入库并提供后台分析功能",
+    "type": "library",
+    "license": "MIT",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "slomoo",
+            "email": "slomoo@aliyun.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Tpglog\\TpExceptionLog\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=7.4",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "topthink/framework": "^6.0 || ^8.0"
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "Tpglog\\TpExceptionLog\\Installer::copyConfigFile"
+        ],
+        "post-update-cmd": [
+            "Tpglog\\TpExceptionLog\\Installer::copyConfigFile"
+        ]
+    },
+    "extra": {
+        "think": {
+            "config": [
+                "TpExceptionLog\\Config\\exception_log"
+            ],
+            "route": [
+                "TpExceptionLog\\route\\exception_log"
+            ],
+            "publish": [
+                {
+                    "type": "migrations",
+                    "source": "src/database/migrations",
+                    "destination": "database/migrations"
+                }
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
